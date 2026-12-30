@@ -1,0 +1,12 @@
+{
+  "name": "stephane-lawnicki",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "dev:site": "pnpm --filter sylk-site dev",
+    "dev:strategie": "pnpm --filter strategie dev",
+    "dev:reunion": "pnpm --filter reunion dev",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build"
+  }
+}
