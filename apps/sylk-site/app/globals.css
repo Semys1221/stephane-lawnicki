@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --breakpoint-xs: 475px;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --color-marketing-foreground: #0b1f33;
+  --color-marketing-muted: #5c6570;
+  --color-marketing-border: #d9dde0;
+  --color-marketing-surface-subtle: #f7f8f9;
+  --color-marketing-link: #1e4fd6;
+  --color-deep-50: #eef2ff;
+  --color-deep-100: #dbe4ff;
+  --color-deep-200: #bac8ff;
+  --color-deep-400: #748ffc;
+  --color-deep-500: #5c7cfa;
+  --color-deep-700: #0f172a;
+  --color-deep-800: #0a192f;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0b1f33;
+  --muted-foreground: #5c6570;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+@layer components {
+  .heading-1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .heading-2 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .heading-3 {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .heading-4 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .text-lead {
+    font-size: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .text-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading-1 {
+    font-size: 2.25rem;
+  }
+  .heading-2 {
+    font-size: 1.85rem;
+  }
+}
