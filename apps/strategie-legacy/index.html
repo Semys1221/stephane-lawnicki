@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stratégie d'Investissement — Cap 530 000 € | Lyon & Rhône</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #E3E3E3;
+      color: #141414;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    /* Carte principale compacte inspirée du modèle de référence */
+    .main-card {
+      width: 100%;
+      max-width: 1040px;
+      background-color: #FBFBFB;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.08), 0 4px 16px -4px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    /* Colonne gauche : Visuel maison rouge minimaliste épousant toute la hauteur */
+    .visual-column {
+      width: 39%;
+      position: relative;
+      background-color: #F2F2F2;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .visual-column img,
+    .visual-column svg {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Colonne droite : Contenu éditorial compact & KPI */
+    .content-column {
+      width: 61%;
+      padding: 36px 44px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #FBFBFB;
+    }
+
+    /* Barre de progression segmentée signature (56% terracotta / 44% gris clair) */
+    .ticks-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3.5px;
+      width: 100%;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .tick-bar {
+      flex: 1;
+      min-width: 2.5px;
+      max-width: 3.5px;
+      height: 18px;
+      border-radius: 2px;
+      background-color: #E2E2E2;
+      transition: background-color 0.25s ease;
+    }
+
+    .tick-bar.active {
+      background-color: #B85348;
+    }
+
+    .tick-bar.half-first {
+      background: linear-gradient(90deg, #C45345 50%, #EBEBEB 50%);
+    }
+
+    /* Paragraphe unique simple et lisible */
+    .summary-paragraph {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #3A3A3A;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .summary-paragraph strong {
+      color: #111111;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Adaptation mobile et tablette */
+    @media (max-width: 860px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .main-card {
+        flex-direction: column;
+        border-radius: 24px;
+      }
+
+      .visual-column {
+        width: 100%;
+        height: 220px;
+      }
+
+      .content-column {
+        width: 100%;
+        padding: 26px 22px 28px 22px;
+      }
+    }
+
+    /* Mise en page propre pour impression / export PDF */
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        padding: 0;
+      }
+
+      .main-card {
+        box-shadow: none;
+        border: 1px solid #E5E5E5;
+        border-radius: 20px;
+        max-width: 100%;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Conteneur Principal -->
+  <main class="main-card" role="main">
+
+    <!-- COLONNE GAUCHE : Visuel maison rouge nordique minimaliste -->
+    <aside class="visual-column" aria-label="Visuel immobilier minimaliste">
+      <svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maison rouge minimaliste sur une colline verdoyante">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EFEFEF" />
+            <stop offset="65%" stop-color="#F5F5F5" />
+            <stop offset="100%" stop-color="#E8EAE6" />
+          </linearGradient>
+          <linearGradient id="hillGrad" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#5B6933" />
+            <stop offset="35%" stop-color="#485426" />
+            <stop offset="75%" stop-color="#343D1B" />
+            <stop offset="100%" stop-color="#222812" />
+          </linearGradient>
+          <linearGradient id="redWallSide" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8F2822" />
+            <stop offset="100%" stop-color="#A6322B" />
+          </linearGradient>
+          <linearGradient id="redWallFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C6463D" />
+            <stop offset="100%" stop-color="#AD352D" />
+          </linearGradient>
+          <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#CE4D44" />
+            <stop offset="100%" stop-color="#B0372E" />
+          </linearGradient>
+        </defs>
+
+        <!-- Ciel -->
+        <rect width="420" height="560" fill="url(#skyGrad)" />
+
+        <!-- Ligne de colline -->
+        <path d="M-20,305 Q130,285 275,300 T440,312 L440,560 L-20,560 Z" fill="url(#hillGrad)" />
+
+        <!-- Reliefs subtils d'herbe -->
+        <path d="M-10,335 Q150,318 310,338 T430,345 L430,560 L-10,560 Z" fill="#3D4720" opacity="0.55" />
+        <path d="M-10,390 Q180,368 430,400 L430,560 L-10,560 Z" fill="#2A3215" opacity="0.65" />
+
+        <!-- Muret de pierre sous la maison -->
+        <rect x="115" y="288" width="196" height="9" rx="2" fill="#333827" />
+
+        <!-- MAISON ROUGE NORDIQUE -->
+        <g transform="translate(120, 146)">
+          <!-- Cheminée -->
+          <rect x="64" y="8" width="11" height="24" fill="#B53830" />
+          <rect x="62" y="6" width="15" height="3" fill="#8C2620" />
+
+          <!-- Pignon gauche (ombre) -->
+          <polygon points="10,72 34,26 58,72 58,144 10,144" fill="url(#redWallSide)" />
+          <rect x="28" y="54" width="12" height="16" fill="#F4F4F4" />
+          <rect x="30" y="56" width="8" height="12" fill="#2C3236" />
+          <line x1="34" y1="56" x2="34" y2="68" stroke="#F4F4F4" stroke-width="1.2" />
+
+          <!-- Façade principale -->
+          <rect x="58" y="72" width="126" height="72" fill="url(#redWallFront)" />
+
+          <!-- Toit principal -->
+          <polygon points="34,24 166,24 188,74 56,74" fill="url(#roofGrad)" />
+          <polyline points="8,73 34,24 57,73" fill="none" stroke="#EFEFEF" stroke-width="2.5" stroke-linejoin="round" />
+          <line x1="34" y1="24" x2="166" y2="24" stroke="#DF645B" stroke-width="1.5" />
+
+          <!-- Fenêtre gauche -->
+          <rect x="74" y="92" width="22" height="32" rx="1" fill="#F7F7F7" />
+          <rect x="77" y="95" width="16" height="26" fill="#252B2E" />
+          <line x1="85" y1="95" x2="85" y2="121" stroke="#F7F7F7" stroke-width="1.5" />
+          <line x1="77" y1="108" x2="93" y2="108" stroke="#F7F7F7" stroke-width="1.5" />
+
+          <!-- Porte centrale blanche -->
+          <rect x="110" y="88" width="24" height="56" rx="1" fill="#F5F5F5" />
+          <rect x="114" y="93" width="16" height="22" fill="#252B2E" />
+          <line x1="122" y1="93" x2="122" y2="115" stroke="#F5F5F5" stroke-width="1.4" />
+          <line x1="114" y1="104" x2="130" y2="104" stroke="#F5F5F5" stroke-width="1.4" />
+          <rect x="114" y="120" width="16" height="19" fill="#E4E4E4" />
+
+          <!-- Fenêtre droite -->
+          <rect x="148" y="92" width="22" height="32" rx="1" fill="#F7F7F7" />
+          <rect x="151" y="95" width="16" height="26" fill="#252B2E" />
+          <line x1="159" y1="95" x2="159" y2="121" stroke="#F7F7F7" stroke-width="1.5" />
+          <line x1="151" y1="108" x2="167" y2="108" stroke="#F7F7F7" stroke-width="1.5" />
+        </g>
+
+        <!-- Fleurs blanches sauvages au premier plan -->
+        <g opacity="0.92">
+          <path d="M55,560 Q65,495 52,445 M95,560 Q88,485 104,430 M155,560 Q150,500 142,455 M215,560 Q222,490 210,435 M285,560 Q278,498 292,448 M345,560 Q340,505 352,462" stroke="#364219" stroke-width="2" fill="none" />
+          <circle cx="52" cy="443" r="9" fill="#F7F7F5" />
+          <circle cx="58" cy="449" r="6" fill="#E5E5E0" />
+          <circle cx="104" cy="428" r="11" fill="#FFFFFF" />
+          <circle cx="96" cy="436" r="7" fill="#ECECE8" />
+          <circle cx="142" cy="454" r="10" fill="#F9F9F7" />
+          <circle cx="135" cy="462" r="6.5" fill="#E3E3DE" />
+          <circle cx="210" cy="433" r="12" fill="#FFFFFF" />
+          <circle cx="220" cy="441" r="7.5" fill="#EBEBE6" />
+          <circle cx="292" cy="446" r="10" fill="#F7F7F5" />
+          <circle cx="283" cy="455" r="7" fill="#E2E2DD" />
+          <circle cx="352" cy="461" r="9" fill="#F5F5F2" />
+          <circle cx="78" cy="512" r="14" fill="#FFFFFF" opacity="0.75" />
+          <circle cx="182" cy="508" r="16" fill="#F4F4F2" opacity="0.7" />
+          <circle cx="256" cy="518" r="13" fill="#FFFFFF" opacity="0.65" />
+          <circle cx="328" cy="524" r="15" fill="#EFEFED" opacity="0.6" />
+        </g>
+      </svg>
+    </aside>
+
+    <!-- COLONNE DROITE : En-tête conservé + Paragraphe unique -->
+    <section class="content-column">
+
+      <div>
+        <!-- 1. BARRE SUPÉRIEURE -->
+        <header class="flex items-center justify-between gap-3 mb-7">
+          <button
+            type="button"
+            onclick="showWeek(1)"
+            title="Retour à la semaine 1"
+            aria-label="Retour"
+            class="pill-btn w-9 h-9 rounded-full bg-[#F2F2F2] hover:bg-[#E7E7E7] flex items-center justify-center text-[#111111]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5" />
+              <path d="M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2.5 flex-wrap justify-end">
+            <span id="week-badge" class="px-4 py-2 rounded-full bg-[#F2F2F2] text-[#111111] text-[13px] font-medium">
+              Semaine 2 / 6
+            </span>
+            <span class="px-4 py-2 rounded-full bg-[#111111] text-white text-[13px] font-medium">
+              Cap 530k €
+            </span>
+          </div>
+        </header>
+
+        <!-- 2. EN-TÊTE & MÉTRIQUE HÉRO -->
+        <div class="mb-5">
+          <div class="flex items-center gap-2.5 flex-wrap mb-1.5">
+            <h1 class="text-[21px] font-medium text-[#111111] tracking-[-0.015em] m-0">
+              Stratégie d'investissement
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2F2F2] text-[#666666] text-[12px] font-normal">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              30 – 45 jours
+            </span>
+          </div>
+
+          <div class="text-[42px] sm:text-[46px] font-normal text-[#111111] leading-[1.08] tracking-[-0.03em]">
+            530 000 €
+          </div>
+        </div>
+
+        <!-- 3. JAUGE SEGMENTÉE SIGNATURE -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-[13px] mb-1">
+            <div class="flex items-center gap-2 text-[#111111] font-medium">
+              <span class="inline-block w-3 h-[1.5px] bg-[#9A9A9A]"></span>
+              <span>Apport min. 50 000 €</span>
+            </div>
+            <span class="text-[#9A9A9A] font-normal">Objectif 530 000 €</span>
+          </div>
+
+          <div id="segmented-bar" class="ticks-container" aria-label="Avancement architecture Semaine 2 sur objectif 30 à 45 jours"></div>
+        </div>
+
+        <!-- Séparateur fin sous la barre de progression -->
+        <div class="h-[1px] bg-[#EFEFEF] w-full my-6"></div>
+
+        <!-- 4. SÉLECTEUR DE SEMAINE -->
+        <div class="no-print flex items-center gap-2 mb-4" role="tablist" aria-label="Choix de la semaine">
+          <button type="button" class="week-tab pill-btn px-3 py-1 rounded-full text-[12px] font-medium" data-week="1" role="tab">Semaine 1</button>
+          <button type="button" class="week-tab pill-btn px-3 py-1 rounded-full text-[12px] font-medium" data-week="2" role="tab">Semaine 2</button>
+        </div>
+
+        <!-- 5. PARAGRAPHES PAR SEMAINE -->
+        <p class="summary-paragraph week-panel" data-week="1" hidden>
+          Dès le lendemain du paiement lundi, nous avons lancé notre prospection par cold email et réalisé <strong>3 rendez-vous avec des ostéopathes</strong>, mais nous avons stoppé cette cible dès mercredi car leur trésorerie était insuffisante pour mobiliser l'apport minimal de <strong>50 000 €</strong>. Nous avons immédiatement pivoté vers les dirigeants du BTP avec <strong>2 rendez-vous en visio vendredi</strong> : notre offre gagnant-gagnant (accès à un réseau apporteur de chantiers en échange d'un investissement au cabinet) a été très bien comprise, mais la distance de la visio freine la confiance nécessaire pour engager 50 000 €. En une semaine et <strong>5 rendez-vous au total</strong>, nous avons donc validé le modèle et passons désormais aux <strong>rendez-vous en présentiel à notre cabinet de Lyon</strong> pour maximiser la confiance et les signatures, tout en maintenant notre calendrier de <strong>30 à 45 jours</strong> pour les premiers placements jusqu'à l'objectif final de <strong>530 000 € d'apport</strong>.
+        </p>
+        <p class="summary-paragraph week-panel" data-week="2">
+          En semaine 2, nous avons poursuivi sur la cible des dirigeants du BTP et <strong>booké 3 nouveaux rendez-vous</strong>. Avant chaque rendez-vous, nous avons mené un <strong>bref appel téléphonique de qualification</strong> pour nous assurer de la qualité du prospect et lui transmettre nos coordonnées si nous étions satisfaits. Résultat : <strong>les 3 prospects ont décroché</strong>, ce qui confirme l'efficacité de notre prospection, mais tous <strong>doutent encore de l'offre</strong>, en particulier lorsque l'apport de <strong>50 000 €</strong> est annoncé dès le téléphone. Le constat est clair : nous savons générer des rendez-vous, mais nous devons encore gagner en maîtrise de la conversation téléphonique pour ne plus perdre la confiance du prospect à cette étape. Avec <strong>8 rendez-vous depuis le lancement</strong>, nous conservons ce modèle la semaine prochaine en <strong>retravaillant notre discours téléphonique</strong>, tout en maintenant notre calendrier de <strong>30 à 45 jours</strong> vers l'objectif final de <strong>530 000 € d'apport</strong>.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Action discrète d'export PDF / Impression en dehors de la carte -->
+  <div class="no-print mt-4 flex justify-center">
+    <button
+      type="button"
+      onclick="window.print()"
+      class="pill-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D6D6D6]/70 hover:bg-[#CCCCCC] text-[#4A4A4A] text-[12px] font-medium"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Exporter / Imprimer PDF
+    </button>
+  </div>
+
+  <script>
+    /**
+     * Génère la barre de progression segmentée réglée exactement à 0,5 %
+     * (premier segment rempli à 50 % en #C45345 / 50 % en #EBEBEB, les suivants en #EBEBEB)
+     */
+    /**
+     * Jauge segmentée : avance selon la semaine affichée.
+     * Semaine 1 = 0,5 % (démarrage), puis chaque semaine écoulée ajoute 1/6.
+     */
+    const WEEK_PROGRESS = { 1: 0.5, 2: 100 / 6 };
+    const TOTAL_TICKS = 75;
+
+    function renderSegmentedBar(percentage = 0.5, totalCount = TOTAL_TICKS) {
+      const container = document.getElementById('segmented-bar');
+      if (!container) return;
+      if (container.children.length !== totalCount) {
+        container.innerHTML = '';
+        for (let i = 0; i < totalCount; i++) {
+          const tick = document.createElement('span');
+          tick.className = 'tick-bar';
+          container.appendChild(tick);
+        }
+      }
+      const filled = (percentage / 100) * totalCount;
+      Array.from(container.children).forEach((tick, i) => {
+        const part = Math.max(0, Math.min(1, filled - i));
+        tick.style.transitionDelay = (i * 8) + 'ms';
+        if (part >= 1) {
+          tick.style.background = '#C45345';
+        } else if (part > 0) {
+          const p = Math.max(part * 100, 50);
+          tick.style.background = 'linear-gradient(90deg, #C45345 ' + p + '%, #EBEBEB ' + p + '%)';
+        } else {
+          tick.style.background = '#EBEBEB';
+        }
+      });
+    }
+
+    function showWeek(n) {
+      document.querySelectorAll('.week-panel').forEach(p => { p.hidden = p.dataset.week !== String(n); });
+      document.querySelectorAll('.week-tab').forEach(b => {
+        const on = b.dataset.week === String(n);
+        b.setAttribute('aria-selected', on);
+        b.style.backgroundColor = on ? '#111111' : '#F2F2F2';
+        b.style.color = on ? '#FFFFFF' : '#666666';
+      });
+      const badge = document.getElementById('week-badge');
+      if (badge) badge.textContent = 'Semaine ' + n + ' / 6';
+      renderSegmentedBar(WEEK_PROGRESS[n] || 0.5);
+      const bar = document.getElementById('segmented-bar');
+      if (bar) bar.setAttribute('aria-label', 'Avancement Semaine ' + n + ' sur 6');
+    }
+    document.querySelectorAll('.week-tab').forEach(b => b.addEventListener('click', () => showWeek(b.dataset.week)));
+
+    window.addEventListener('DOMContentLoaded', () => {
+      showWeek(2);
+    });
+  </script>
+</body>
+</html>
