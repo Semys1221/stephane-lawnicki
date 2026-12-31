@@ -1,0 +1,58 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "sylk-site": {
+      "root": "apps/sylk-site",
+      "framework": "nextjs"
+    },
+    "strategie": {
+      "root": "apps/strategie",
+      "framework": "nextjs"
+    },
+    "reunion": {
+      "root": "apps/reunion",
+      "framework": "nextjs"
+    },
+    "strategie-legacy": {
+      "root": "apps/strategie-legacy",
+      "outputDirectory": ".",
+      "devCommand": "node ../../scripts/serve-strategie-legacy.mjs"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "sylk-strategie.vercel.app" }],
+      "destination": { "service": "strategie" }
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "strategie.hercule.dev" }],
+      "destination": { "service": "strategie" }
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "sylk-reunion.vercel.app" }],
+      "destination": { "service": "reunion" }
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "reunion.sylkconseils.com" }],
+      "destination": { "service": "reunion" }
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "strategie-investissement-cap-530k.vercel.app" }],
+      "destination": { "service": "strategie-legacy" }
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "sylk-site.vercel.app" }],
+      "destination": { "service": "sylk-site" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "sylk-site" }
+    }
+  ]
+}
